@@ -16,7 +16,7 @@ st.set_page_config(
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ml_project
 
 FLOWER_BUNDLE_PATH = os.path.join(BASE_DIR, "part_b_image", "flower_classifier_bundle.joblib")
-MEDICAL_MODEL_PATH = os.path.join(BASE_DIR, "medical_cost_model.joblib")
+MEDICAL_MODEL_PATH = os.path.join(BASE_DIR, "part_a_numerical", "medical_cost_model.joblib")
 TEXT_MODEL_PATH    = os.path.join(BASE_DIR, "part_c_text", "text_classifier_bundle.joblib")
 
 PAGES = [
