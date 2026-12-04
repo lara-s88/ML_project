@@ -1,0 +1,15 @@
+
+streamlit
+numpy
+pandas
+joblib
+matplotlib
+seaborn
+scikit-learn
+scipy
+xgboost
+Pillow
+opencv-python-headless
+scikit-image
+nltk
+kagglehub
