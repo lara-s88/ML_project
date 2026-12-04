@@ -1,3 +1,6 @@
+import re
+import nltk
+from nltk.corpus import stopwords
 import os
 import joblib
 import numpy as np
@@ -320,75 +323,158 @@ def render_medical_page():
 # ------------------------------------------------------------------
 # Page 4: Text Classification
 # ------------------------------------------------------------------
+@st.cache_resource
+def get_english_stop_words():
+    try:
+        return set(stopwords.words("english"))
+    except LookupError:
+        nltk.download("stopwords", quiet=True)
+        return set(stopwords.words("english"))
+
+
+def clean_text(text):
+    text = text.lower()
+    text = re.sub(r'<.*?>', '', text)
+    text = re.sub(r'[^a-z\s]', '', text)
+
+    stop_words = get_english_stop_words()
+    tokens = [word for word in text.split() if word not in stop_words]
+
+    return ' '.join(tokens)
+
 def render_text_page():
     st.title("Text Classification")
-    st.caption("Paste a message or email to classify it using your trained NLP model.")
+    st.caption(
+        "Classify a message using Logistic Regression and Linear SVM."
+    )
     st.divider()
 
     text_bundle = load_joblib_if_exists(TEXT_MODEL_PATH)
+
     if text_bundle is None:
-        st.warning(
-            f"Model file `{TEXT_MODEL_PATH}` not found in the app folder. "
-            "Save your pipeline or `{'model': model, 'vectorizer': tfidf}` with `joblib.dump(...)`."
-        )
+        st.error(f"Model file not found: {TEXT_MODEL_PATH}")
+        return
+
+    required_keys = [
+        "tfidf_vectorizer",
+        "logistic_regression",
+        "linear_svm"
+    ]
+
+    missing_keys = [
+        key for key in required_keys if key not in text_bundle
+    ]
+
+    if missing_keys:
+        st.error(f"Missing model bundle keys: {missing_keys}")
+        return
+
+    vec = text_bundle["tfidf_vectorizer"]
+    lr_model = text_bundle["logistic_regression"]
+    svm_model = text_bundle["linear_svm"]
+
+    label_mapping = text_bundle.get(
+        "label_mapping",
+        {0: "Ham", 1: "Spam"}
+    )
 
     left, right = st.columns(2, gap="large")
 
     with left:
         with st.container(border=True):
             st.subheader("Input Text")
+
             user_text = st.text_area(
                 "Enter message to classify",
                 height=180,
-                placeholder="Type or paste a message here...",
+                placeholder="Type or paste a message here..."
             )
+
             analyze_clicked = st.button(
                 "Analyze Text",
                 type="primary",
                 use_container_width=True,
-                disabled=(not user_text.strip() or text_bundle is None),
+                disabled=not user_text.strip()
             )
 
     with right:
         with st.container(border=True):
-            st.subheader("Classification Result")
-            if analyze_clicked and user_text.strip() and text_bundle is not None:
+            st.subheader("Classification Results")
+
+            if analyze_clicked and user_text.strip():
                 try:
-                    if isinstance(text_bundle, dict):
-                        vec = text_bundle["vectorizer"]
-                        clf = text_bundle["model"]
-                        X_txt = vec.transform([user_text])
-                        pred = clf.predict(X_txt)[0]
-                        probs = clf.predict_proba(X_txt)[0] if hasattr(clf, "predict_proba") else None
-                        classes = list(clf.classes_)
-                    else:
-                        pred = text_bundle.predict([user_text])[0]
-                        probs = (
-                            text_bundle.predict_proba([user_text])[0]
-                            if hasattr(text_bundle, "predict_proba")
-                            else None
-                        )
-                        classes = list(text_bundle.classes_)
+                    cleaned_text = clean_text(user_text)
 
-                    label_str = str(pred)
-                    if label_str.lower() in ("1", "spam"):
-                        st.error(f"Prediction: Spam ({label_str})")
-                    else:
-                        st.success(f"Prediction: Ham / Not Spam ({label_str})")
-
-                    if probs is not None:
-                        conf = float(np.max(probs)) * 100.0
-                        st.metric("Confidence", f"{conf:.1f}%")
-                        prob_df = pd.DataFrame(
-                            {"Probability (%)": (probs * 100).round(2)},
-                            index=[str(c) for c in classes],
+                    if not cleaned_text.strip():
+                        st.warning(
+                            "The message is empty after preprocessing."
                         )
-                        st.bar_chart(prob_df, horizontal=True)
+                        return
+
+                    X_txt = vec.transform([cleaned_text])
+
+                    lr_pred = lr_model.predict(X_txt)[0]
+                    svm_pred = svm_model.predict(X_txt)[0]
+
+                    def get_label(prediction):
+                        return label_mapping.get(
+                            int(prediction),
+                            str(prediction)
+                        )
+
+                    lr_label = get_label(lr_pred)
+                    svm_label = get_label(svm_pred)
+
+                    st.markdown("### Logistic Regression")
+
+                    if lr_label.lower() == "spam":
+                        st.error(f"Prediction: {lr_label}")
+                    else:
+                        st.success(f"Prediction: {lr_label}")
+
+                    if hasattr(lr_model, "predict_proba"):
+                        probabilities = lr_model.predict_proba(X_txt)[0]
+                        classes = lr_model.classes_
+
+                        probability_df = pd.DataFrame(
+                            {
+                                "Probability (%)": (
+                                    probabilities * 100
+                                ).round(2)
+                            },
+                            index=[
+                                get_label(class_value)
+                                for class_value in classes
+                            ]
+                        )
+
+                        st.bar_chart(
+                            probability_df,
+                            horizontal=True
+                        )
+
+                    st.divider()
+
+                    st.markdown("### Linear SVM")
+
+                    if svm_label.lower() == "spam":
+                        st.error(f"Prediction: {svm_label}")
+                    else:
+                        st.success(f"Prediction: {svm_label}")
+
+                    st.caption(
+                        "Linear SVM prediction is displayed without "
+                        "probability because the current model does "
+                        "not provide calibrated probabilities."
+                    )
+
                 except Exception as e:
                     st.error(f"Prediction error: {e}")
-            else:
-                st.info("Enter a message on the left and click **Analyze Text**.")
 
+            else:
+                st.info(
+                    "Enter a message on the left and click Analyze Text."
+                )
 
 # ------------------------------------------------------------------
 # Router
