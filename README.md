@@ -91,7 +91,7 @@ streamlit run UI/ml_dashboard.py
 | :-: | :--- | :---: | :--- |
 | 1 | **Lara Sameh Mohamed Ahmed** | `212400695` | Part A — Numerical Data |
 | 2 | **Mennatullah Walid Abdelrahman Ali** | `212400816` | Part A — Numerical Data |
-| 3 | **Abram Mamdouh Sadek Ibrahim** | `212400011` | Part B — Image Data |
-| 4 | **Maryam Abdelbaky Mohamed Maher** | `212401307` | Part B — Image Data |
-| 5 | **Maryam Sayed Mahmoud Meizar** | `212400778` | Part C — Text Data |
+| 3 | **Abraam Mamdouh Sadek Ibrahim** | `212400011` | Part B — Image Data |
+| 4 | **Mariaam Abdelbaky Mohamed Maher** | `212401307` | Part B — Image Data |
+| 5 | **Maryam Sayed Mahmoud Mizar** | `212400778` | Part C — Text Data |
 | 6 | **Mayar Ibrahim Mohamed Kamal** | `212400825` | Part C — Text Data |
