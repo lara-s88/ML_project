@@ -40,7 +40,7 @@ ML_project/
 │   ├── flowers/                                 # 5-class flower image dataset (4,317 images)
 │   ├── insurance.csv                            # Medical insurance tabular dataset
 │   ├── spam.csv                                 # English SMS spam dataset
-│   └── arabic_sms_spam.csv                      # Arabic SMS spam dataset (experimental notebook)
+│   └── arabic_sms_spam.csv                      # Arabic SMS spam dataset
 ├── part_a_numerical/
 │   ├── medical_cost.ipynb                       # EDA, preprocessing, KNN & NumPy Linear Regression
 │   └── medical_cost_model.joblib                # Saved Scikit-learn regression pipeline
@@ -65,7 +65,7 @@ ML_project/
 
 | Model | MAE ($) | RMSE ($) | $R^2$ Score |
 | :--- | :---: | :---: | :---: |
-| **KNN Regression ($K=7$)** *(Deployed)* | **4,206.34** | **6,219.54** | **0.73** |
+| **KNN Regression ($K=7$)** | **4,206.34** | **6,219.54** | **0.73** |
 | Linear Regression (Scikit-learn) | 4,719.89 | 6,455.43 | 0.71 |
 | Linear Regression (NumPy Scratch) | 4,724.19 | 6,451.88 | 0.71 |
 
@@ -83,7 +83,7 @@ ML_project/
 
 | Model | Validation Accuracy | Test Accuracy | Test Macro F1 |
 | :--- | :---: | :---: | :---: |
-| **Stacking Ensemble** *(Deployed)* | **80.96%** | **78.52%** | **0.7830** |
+| **Stacking Ensemble** | **80.96%** | **78.52%** | **0.7830** |
 | XGBoost (`depth=4, lr=0.1`) | 78.79% | 78.21% | 0.7814 |
 | SVC (RBF Kernel, $C=5$) | 78.02% | 76.51% | 0.7639 |
 | Logistic Regression ($C=5$) | 74.46% | 72.33% | 0.7203 |
@@ -97,7 +97,7 @@ ML_project/
 - **Pipeline:** Lowercasing, HTML/punctuation cleaning, NLTK English stopword filtering, `TfidfVectorizer(max_features=6000)`, and hyperparameter-tuned `LogisticRegression` & `LinearSVC` saved together in `text_classification_models.joblib`.
 - **Additional Experiment:** Explored an Arabic SMS spam classification pipeline on `arabic_sms_spam.csv` using Unicode Arabic filtering (`\u0621-\u064A`) and Arabic stopwords.
 
-| Model *(Deployed)* | Test Accuracy | Ham F1-Score | Spam Precision | Spam Recall | Spam F1-Score |
+| Model | Test Accuracy | Ham F1-Score | Spam Precision | Spam Recall | Spam F1-Score |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Logistic Regression ($C=5$)** | **97.04%** | **0.98** | 0.85 | **0.94** | **0.89** |
 | **Linear SVM ($C=0.1$)** | 96.78% | **0.98** | **0.86** | 0.90 | 0.88 |
@@ -108,7 +108,7 @@ ML_project/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/lara-s88/ML_project.git
+   git clone [https://github.com/lara-s88/ML_project.git](https://github.com/lara-s88/ML_project.git)
    cd ML_project
    ```
 
@@ -146,13 +146,11 @@ The dashboard opens in your browser at `http://localhost:8501` with four pages:
 
 ## 👥 Team Members & Contributions
 
-*Listed in ascending order by Student ID:*
-
 | # | Name | Student ID | Assigned Module |
 | :-: | :--- | :---: | :--- |
-| 1 | **Abram Mamdouh Sadek Ibrahim** | `212400011` | 🖼️ Part B — Image Classification |
-| 2 | **Lara Sameh Mohamed Ahmed** | `212400695` | 📊 Part A — Numerical Data & Regression |
-| 3 | **Maryam Sayed Mahmoud Meizar** | `212400778` | ✉️ Part C — Text Classification & NLP |
-| 4 | **Mennatullah Walid Abdelrahman Ali** | `212400816` | 📊 Part A — Numerical Data & Regression |
-| 5 | **Mayar Ibrahim Mohamed Kamal** | `212400825` | ✉️ Part C — Text Classification & NLP |
-| 6 | **Maryam Abdelbaky Mohamed Maher** | `212401307` | 🖼️ Part B — Image Classification |
+| 1 | **Lara Sameh Mohamed Ahmed** | `212400695` | 📊 Part A — Numerical Data & Regression |
+| 2 | **Mennatullah Walid Abdelrahman Ali** | `212400816` | 📊 Part A — Numerical Data & Regression |
+| 3 | **Abram Mamdouh Sadek Ibrahim** | `212400011` | 🖼️ Part B — Image Classification |
+| 4 | **Maryam Abdelbaky Mohamed Maher** | `212401307` | 🖼️ Part B — Image Classification |
+| 5 | **Maryam Sayed Mahmoud Meizar** | `212400778` | ✉️ Part C — Text Classification & NLP |
+| 6 | **Mayar Ibrahim Mohamed Kamal** | `212400825` | ✉️ Part C — Text Classification & NLP |
