@@ -157,7 +157,7 @@ def render_home():
         with st.container(border=True):
             st.subheader("Flower Classification")
             st.write("5 flower classes using color, LBP, HOG & Stacking Ensemble.")
-            st.metric("Test Accuracy", "78.5%")
+            st.metric("Test Accuracy", "79%")
             st.button(
                 "Open Flower Model",
                 type="primary",
